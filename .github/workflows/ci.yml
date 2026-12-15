@@ -1,0 +1,50 @@
+name: 电力设计RAG系统自动化测试
+
+# 触发条件：当代码推送到 main 分支，或者发起合并请求时触发
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  # 任务1：代码质量检查与测试
+  test:
+    runs-on: ubuntu-latest  # 使用最新的 Ubuntu 虚拟环境运行
+
+    steps:
+    # 步骤1：拉取 GitHub 仓库里的代码
+    - name: 检出代码
+      uses: actions/checkout@v4
+
+    # 步骤2：配置 Python 环境
+    - name: 配置 Python 环境
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.10'  # 根据你的实际版本调整
+        cache: 'pip'            # 开启 pip 缓存，加速后续运行
+
+    # 步骤3：安装项目依赖
+    - name: 安装依赖包
+      run: |
+        python -m pip install --upgrade pip
+        # 安装你的项目依赖（确保你本地有 requirements.txt 文件）
+        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+        # 额外安装代码检查和测试工具
+        pip install flake8 pytest
+
+    # 步骤4：代码风格基础检查（可选，防止低级语法错误）
+    - name: 代码风格检查
+      run: |
+        # 忽略行过长等格式问题，只检查严重的语法或逻辑错误 (E9,F63,F7,F82)
+        flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+
+    # 步骤5：运行自动化测试（如果你写了 test_*.py 文件的话）
+    - name: 运行单元测试
+      run: |
+        # 如果有测试脚本则运行，没有则跳过不报错
+        if ls test_*.py 1> /dev/null 2>&1; then
+          pytest -v
+        else
+          echo "暂无测试脚本，跳过测试步骤。"
+        fi
