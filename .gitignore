@@ -1,5 +1,51 @@
-__pycache__/
-*.pyc
+# 忽略虚拟环境
 venv/
-电力规范向量库_v6_条文级/
-*.pdf
+ENV/
+env/
+
+# 忽略 Python 编译文件
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# 忽略环境变量与密钥文件（非常重要，防止 API Key 泄露）
+.env
+.env.local
+.env.*.local
+
+# 忽略本地向量数据库文件（ChromaDB 生成的数据通常很大，不适合上传到 Git）
+chroma/
+*.sqlite3
+*.bin
+*.pkl
+
+# 忽略 IDE 和编辑器配置
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# 忽略操作系统生成的隐藏文件
+.DS_Store
+Thumbs.db
+
+# 忽略日志文件
+*.log
